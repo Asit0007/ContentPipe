@@ -208,6 +208,13 @@ Nemotron 3 Super `:free`, Requesty Ling 3.1 Flash and Nemotron 3 Super); Ling 3.
 `LLM_RESERVED_FOR` is unchanged (DeepSeek V4.1 Flash, Gemini 3.8 Flash, GLM-5.3-Flash for `/api/script`). The agent was
 restarted onto the new order. The scores in the 2026-09-27 sections below are pre-v5.
 
+**Gemini 4 Hydrogen added first (2026-12-02, later).** `gemini:gemini-4-hydrogen` heads `LLM_MODEL_ORDER` and is
+reserved for `/api/script` in `LLM_RESERVED_FOR`, beside Gemini 3.8 Flash. v5 54.1 at xhigh (51.0 at high, the API
+default); free on the Gemini API per Google's pricing page (Argon, Carbon and Neon are paid-only). Google reported
+"high demand" (503) for free calls for about an hour that morning; then a call through `@google/genai` with a response
+schema and system instruction, the way `server/gemini.ts` calls, returned 3 valid scenes in 20 s. Hydrogen replaced
+3.8 Flash in the Gemini app and Search; 3.8 Flash's API retirement date is unannounced.
+
 ## Model availability and ranking snapshot (2026-09-27)
 
 A point-in-time check, not a standing fact: free-tier limits and rankings move daily. Method: `npm run llm:check` plus one tiny JSON call to **every** model in the chain
