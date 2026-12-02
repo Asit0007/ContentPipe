@@ -195,6 +195,19 @@ Owner's call: one provider list for every project, each project keeping its own 
 - **OmniRoute** (`omniroute`, `http://127.0.0.1:20128/v1`, `OMNIROUTE_API_KEY`; installed 2026-10-07, `~/.omniroute/start.sh`, key locked to Z.AI's Flash models, tested up and down through this chain): started by hand; a refused connection is a transient failure, so a stopped gateway is cooled and skipped. Not in the default order and no default models: only `omniroute:<provider>/<model>` entries in `LLM_MODEL_ORDER` reach it. Owner rule: official free API tiers under our own keys only, never `auto/*` or `best-free` (they can reach keyless community pools). Its `/v1` answers keyless and its dashboard password is `CHANGEME` out of the box.
 - **Left out on purpose (2026-10-07):** NVIDIA NIM (free use is prototyping only), GitHub Models (8k in / 4k out per request), Cloudflare Workers AI text (shares the FLUX stills' 10k Neurons/day), Cohere trial keys (non-commercial). Reasons and sources: the catalog's README.
 
+## Rerank on Intelligence Index v5 (2026-12-02)
+
+Artificial Analysis retired its old data API (410 since 2026-11-04) and rescaled the Intelligence Index to **v5**. This
+Mac's `LLM_MODEL_ORDER` (in `.env`, not tracked) was re-ranked on v5 the same day; the table with every score is
+`../../LLM-Catalog/README.md` and `ranked.json` (`indexVersion: 5`). Rule: scored models by v5 score; a model v5 does
+not score (Gemini 3.7/3.6/3.5 Flash, GLM-4.7-Flash, Nemotron 3 Super, GLM-4.5-Flash, Ministral) keeps its place just
+above the scored model that followed it before. Same 25 entries; what moved: Gemini 3.8 Flash (30.7) above MiniMax M3.1
+Flash (29.1) and GLM-5.3-Flash (27.7); Gemma 4 31B (4.4) below GLM-4.7-Flash, Nemotron 3 Super and Nemotron 3.5
+Lightning. Earlier that day four ids no longer listed by their provider were removed (OpenRouter MiniMax M3.1 Flash and
+Nemotron 3 Super `:free`, Requesty Ling 3.1 Flash and Nemotron 3 Super); Ling 3.1 Flash is now in no chain.
+`LLM_RESERVED_FOR` is unchanged (DeepSeek V4.1 Flash, Gemini 3.8 Flash, GLM-5.3-Flash for `/api/script`). The agent was
+restarted onto the new order. The scores in the 2026-09-27 sections below are pre-v5.
+
 ## Model availability and ranking snapshot (2026-09-27)
 
 A point-in-time check, not a standing fact: free-tier limits and rankings move daily. Method: `npm run llm:check` plus one tiny JSON call to **every** model in the chain
